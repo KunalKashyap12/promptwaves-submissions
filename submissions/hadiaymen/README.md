@@ -4,7 +4,7 @@ SIFT
 
 ## Participant
 
-- **Name:** Aymen
+- **Name:** Hadi Aymen P
 - **GitHub:** @hadiaymen
 - **Team:** Krishnavilasam
 - **Teammates:** @thisiskishanr-cloud @Faidaaa @krishnadivakar143 @gokullc
