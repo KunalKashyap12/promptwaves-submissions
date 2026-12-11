@@ -1,36 +1,49 @@
-# SignalDesk: Find the signal. Ignore the noise.
+# <Project name>
+
+SIFT
 
 ## Participant
-- **Name:** Arnav Mishra
-- **GitHub:** @arnav-rishi
-- **Team:** Solo
-- **Teammates:** None
+
+- **Name:** Kishan R
+- **GitHub:** @thisiskishanr-cloud
+- **Team:** Krishnavilasam
+- **Teammates:** @hadiaymen @Faidaaa @krishnadivakar143 @gokullc
 
 ## Project
-- **Repository:** https://github.com/arnav-rishi/signaldesk
-- **Demo / video:** https://youtu.be/EymB4Bg_TeE (live website: https://signaldesk-blond.vercel.app/)
+
+- **Repository:** https://github.com/thisiskishanr-cloud/Sift
+- **Demo / video:** https://youtu.be/TDeO0YP7IxI?si=bcCr3XnOLQUkeH6C
 
 ### Problem
-First-time Indian retail investors get flooded with news, forum tips, rumours and filings, and cannot tell which of it is real or how much it should change their view of a stock. Worse, AI tools that read this material can be fooled: a fake rumour or a hidden instruction inside a PDF can quietly steer the answer. I wanted an AI research desk that is right, shows its sources, and is hard to manipulate, so a beginner gets a calibrated probability they can inspect instead of a confident guess.
+
+Many beginners and everyday users find the stock market difficult to understand because of complicated financial terminology, misleading financial news, and the risks associated with investing real money without sufficient knowledge.
+There is a lack of beginner-friendly platforms that combine stock analysis, financial news verification, and risk-free trading practice in one place.
 
 ### Approach
-Content flows one way: live sources, then a trust gate, then a ledger of verified facts. Only facts in that ledger can move the forecast.
 
-- **Live data only:** NSE India's official MCP server for live quotes, yfinance for 5 years of prices, NSE corporate filings (PDF text), RBI and SEBI RSS, Economic Times and Google News. Every document stores its publisher, URL, fetch time and a trust tier set by domain.
-- **Integrity gate (plain code, no LLM):** a scanner neutralises hidden or injected instructions (for example white 1-pt text in a PDF), rumour rules quarantine unverified allegations, and a corroboration rule is enforced in code. Quarantined and sanitised items never reach the debate.
-- **Citations:** an LLM extractor with no tools turns documents into claims. Each claim must carry a doc id, character span and exact quote; the verifier checks them against the source text, and failed claims are dropped and counted ("N of M claims verified").
-- **Debate:** four agents (Bull, Bear, Risk skeptic, Macro) argue over the ledger and a Judge forms the thesis.
-- **Forecast:** a regularised logistic-regression prior (walk-forward validated) plus evidence-linked log-odds shifts, clamped to ±0.4 per item and ±1.0 in total, with probability held to 5-95%. The output is "X% likely to beat NIFTY 50 over 4 weeks" with an 80% interval. No language model can set a probability.
-- **Risk manager:** deterministic position caps, a drawdown check, four stress tests and a trade check for the paper portfolio.
-- **Explainability:** plain-language explanations in English and Hindi, a Hindi voice (Gnani.ai Vachana TTS), WCAG 2.2 AA with zero axe violations on all 7 pages, and a Judge Console to run real, fake and poisoned shocks live.
+Our core principle was simple: the interface must be simple enough for a complete beginner. Everything else in Sift exists to make that simple interface trustworthy, not to make it complicated. So we built a single platform that does three things together — explain a company in plain language, verify the news around it, and let the user practise with fake money before risking real money — and we made the whole experience a seven-step guided checklist in plain English, with every technical term swapped for a one-line explanation and the depth hidden behind tabs and "Show me the proof" links, so a first-time user is never overwhelmed but a serious user can still reach everything.
+
+Behind that simple interface sits a desk of five specialised AI agents — Quant, Fundamental, Sentiment, Integrity, and Judge — that check each other, and every claim they make is verified against the actual source passage it came from, so nothing is presented as fact without proof. The system is grounded in real data: live NSE prices from Yahoo Finance, news from GDELT, and the company's own filings. The fake-news test lets a user paste any headline and check it against verified sources before acting on it, and the Shock Lab tests how a forecast changes when a surprise event hits the market.
+
+And we made learning risk-free. The paper portfolio gives every user ₹10,00,000 of virtual money to practise with, with the same risk limits a real broker would enforce — position size, sector exposure, cash, and drawdown — so a beginner learns the discipline of risk management without losing a rupee. We built this as a full-stack application — a FastAPI backend with a SQLite database and a Next.js frontend, deployed on Render and Vercel — and tested it end to end on the live link, fixing what we could and recording a demo video for what we couldn't make reliable in time.
 
 ### Tech stack
-Python 3.11, FastAPI, SQLite, scikit-learn, pandas, Anthropic Claude (`claude-haiku-5-5`) behind a provider-agnostic wrapper with an input-hash cache, NSE India MCP, yfinance, Gnani.ai TTS, React, TypeScript, Vite, Vitest, Playwright and axe, GitHub Actions CI, Vercel (frontend) and Render (backend).
+
+- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS v4.
+- **Backend:** Python, FastAPI (REST APIs).
+- **AI Integration:** Google Gemini API for intelligent market analysis and financial insights.
+- **Data Processing:** Pandas, NumPy for financial data processing and analysis.
+- **Machine Learning:** Scikit-learn for predictive modelling and trend analysis.
+- **Market Data:** Yahoo Finance via yfinance for live NSE market data.
+- **News Analysis:** GDELT for financial news metadata and sentiment analysis.
+- **Database:** SQLite for structured financial and application data.
+- **Testing:** Pytest (backend) and Vitest with React Testing Library (frontend).
+- **Version Control:** Git and GitHub.
 
 ## My contribution
-I was the sole builder and decision-maker. I set the product concept and its non-negotiable rules: live market data only, a code-computed probability that no model can override, quarantine for unverified rumours, and honest reporting of results. I directed the architecture and the module split (ingest, integrity gate, evidence, agents, forecast, risk, explain), chose the data sources and probed which ones to reject (BSE, Moneycontrol and Upstox were dropped for access or licensing reasons), and chose Gnani.ai for the Hindi and English voice. I built the app and took the help of AI assistant wherever needed, reviewing every step, ran it end to end on live data, supplied the API keys, deployed it to Vercel and Render, and produced and narrated the demo video.
+
+I rebuilt the frontend twice in one day. The first version was an eleven-page dashboard full of jargon that even the team couldn't figure out, so I replaced it with one guided seven-step checklist in plain English — what does the company do, the verdict, is it making money, is it cheap or expensive, what could go wrong, what are people saying, and try it with fake money. Then, hours before the deadline, I rebuilt the layout again, because the single centred column left the page looking empty. I added the three-zone layout: the seven-step checklist on the left, the main flow in the centre, and price and context on the right. I also swapped every jargon label for plain language — "paper portfolio" became "practice money", "Shock Lab" became "Fake-News Test", "drawdown" became "most you could lose" — and put the depth behind tabs and "Show me the proof" links so beginners aren't overwhelmed but judges can still reach everything. The company page showed the new layout and the seven steps, but the homepage still had empty margins on wide screens — the fix wasn't fully applied everywhere by submission time.
 
 ## What I learned
-Trust in an AI system is a design property, not a prompt. Instead of asking the model to "ignore injections" or "be careful with numbers", I took away its ability to do harm: it cannot set a probability, cannot see unverified items, and cannot exceed a risk limit, because those steps are plain code. The result is that a fake rumour and a poisoned PDF change the forecast by exactly 0.0 points, by construction rather than by luck.
 
-My most unexpected result was an honest one: the quant prior has no demonstrated skill (out-of-sample Brier 0.2546 against the 0.25 coin-flip baseline, 50.8% hit rate over about 4,800 walk-forward predictions). I published that number instead of tuning it away, and it changed the product. SignalDesk now treats "I'm barely better than a coin flip, and here is the evidence" as a feature a beginner can rely on. A smaller lesson: newer reasoning models spend part of `max_tokens` before the visible answer, which silently truncated my JSON, so the client now budgets 3x tokens and retries with a doubled budget. Next, I would backtest the evidence and debate layers, which have no historical test yet.
+You can rebuild a frontend twice in a day if you keep the scope tight. A redesign isn't done until it's verified on the live link, not just on localhost. And if a user can't figure it out in ten seconds, the design has failed.
