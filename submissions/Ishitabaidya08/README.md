@@ -4,7 +4,7 @@
 
 - **Name:** Ishita Baidya
 - **GitHub:** @Ishitabaidya08
-- **Team:** Pulse Intraday
+- **Team:** Ctrl Freaks
 - **Teammates:** @Raunakdeploys, @sohomb52-hue, @Prantika-Saha
 
 ## Project
