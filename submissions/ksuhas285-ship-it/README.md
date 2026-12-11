@@ -1,4 +1,4 @@
- # SignalDesk — Indian Equity Research Terminal
+# SignalDesk — Indian Equity Research Terminal
 
 > **Find the signal. Ignore the noise.**
 >
@@ -20,8 +20,8 @@
 | Resource | Link |
 |---|---|
 | **Repository** | [SignalDesk — GitHub](https://github.com/ksuhas285-ship-it/SignalDesk) |
-| **Live Application** | [https://signaldesk-e8cg.onrender.com/](https://signaldesk-e8cg.onrender.com/) |
-| **English Demo (3:44)** | [Watch Demo](youtube.com/watch?v=oYIIl9hXrB0&feature=youtu.be) |
+| **Live Application** | [SignalDesk](https://signaldesk-e8cg.onrender.com/) |
+| **English Demo (3:44)** | [Watch Demo](https://youtube.com/watch?v=oYIIl9hXrB0&feature=youtu.be) |
 | **Hinglish Demo (3:17)** | [Watch Demo](https://www.youtube.com/watch?v=secFSfmfVXo) |
 
 **Demo details:** Both videos provide a complete walkthrough of all four workspaces. The English version includes natural AI narration and voice-synced captions, with a full 1080p walkthrough. The Hinglish version covers the same complete tour.
@@ -33,6 +33,7 @@
 First-time Indian retail investors often act on WhatsApp and Telegram tips, coordinated social-media pumps, and sensational headlines.
 
 At the same time, many AI-powered research tools:
+
 - Hallucinate financial numbers.
 - Hide or fail to verify their sources.
 - Make vague, untestable predictions.
